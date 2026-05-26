@@ -1,0 +1,52 @@
+#include <Wire.h>
+#include <LiquidCrystal_I2C.h>
+//Techriar Zone,,,
+// LCD I2C Address
+// If display doesn't work, change 0x27 to 0x3F
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+
+// ===== Marquee Function =====
+void marquee(String text, int speedDelay, int totalTime)
+{
+  String spaces = "                "; // 16 spaces
+  String message = spaces + text + spaces;
+
+  unsigned long startTime = millis();
+
+  while (millis() - startTime < totalTime)
+  {
+    for (int i = 0; i < message.length() - 15; i++)
+    {
+      lcd.clear();
+
+      lcd.setCursor(0, 0);
+
+      lcd.print(message.substring(i, i + 16));
+
+      delay(speedDelay);
+
+      if (millis() - startTime >= totalTime)
+      {
+        break;
+      }
+    }
+  }
+}
+
+void setup()
+{
+  lcd.init();        // Initialize LCD
+  lcd.backlight();   // Turn ON backlight
+}
+
+void loop()
+{
+  // EID MUBARAK for 5 seconds
+  marquee("EID MUBARAK", 250, 5000);
+
+  // from TechriarZone for 5 seconds
+  marquee("from TechriarZone", 250, 5000);
+
+  // SUBSCRIBE for 4 seconds
+  marquee("SUBSCRIBE", 250, 4000);
+}
